@@ -1,0 +1,49 @@
+# Function to accept student roll numbers
+def accept_array(A):
+    n = int(input("Enter the total number of students: "))
+    for i in range(n):
+        x = int(input("Enter the roll number of student: "))
+        A.append(x)
+    print("\nStudent Info accepted successfully!\n")
+    return n
+
+
+# Function to display student roll numbers
+def display_array(A, n):
+    if n == 0:
+        print("\nNo records in the database.")
+    else:
+        print("\nStudents Array:", end=' ')
+        for i in range(n):
+            print(A[i], end=' ')
+        print("\n")
+
+
+# Function to perform Linear Search
+def Linear_Search(A, n, x):
+    for i in range(n):
+        if A[i] == x:
+            return i  # Return index if found
+    return -1  # Not found
+
+
+# -------- Main Program --------
+def main():
+    A = []
+
+    print("\t--- Linear Search in Student Roll Numbers ---\n")
+
+    n = accept_array(A)
+    display_array(A, n)
+
+    X = int(input("Enter the roll number to be searched: "))
+
+    Ls = Linear_Search(A, n, X)
+    if Ls == -1:
+        print("\nRoll number not found!\n")
+    else:
+        print("\nRoll number found at position %d\n" % (Ls + 1))
+
+
+# Run the program
+main()

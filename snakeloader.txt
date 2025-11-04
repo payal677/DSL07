@@ -1,0 +1,65 @@
+import java.util.*;
+
+class SnakeLadder {
+    static class Cell {
+        int vertex;   // Current cell
+        int dist;     // Number of dice throws
+
+        Cell(int v, int d) {
+            vertex = v;
+            dist = d;
+        }
+    }
+
+    public static int minDiceThrows(int moves[], int n) {
+        boolean visited[] = new boolean[n];
+        Queue<Cell> q = new LinkedList<>();
+
+        visited[0] = true;
+        q.add(new Cell(0, 0));  // Start from cell 1 (index 0)
+
+        while (!q.isEmpty()) {
+            Cell c = q.remove();
+            int v = c.vertex;
+
+            // If reached the last cell
+            if (v == n - 1)
+                return c.dist;
+
+            // Explore next 6 possible moves
+            for (int dice = 1; dice <= 6 && v + dice < n; dice++) {
+                int next = v + dice;
+
+                if (!visited[next]) {
+                    visited[next] = true;
+
+                    // If ladder or snake is present, move to its destination
+                    int dest = (moves[next] != -1) ? moves[next] : next;
+
+                    q.add(new Cell(dest, c.dist + 1));
+                }
+            }
+        }
+        return -1; // Not reachable
+    }
+
+    public static void main(String[] args) {
+        int N = 30;
+        int moves[] = new int[N];
+        Arrays.fill(moves, -1);
+
+        // Ladders
+        moves[2] = 21;
+        moves[4] = 7;
+        moves[10] = 25;
+        moves[19] = 28;
+
+        // Snakes
+        moves[26] = 0;
+        moves[20] = 8;
+        moves[16] = 3;
+        moves[18] = 6;
+
+        System.out.println("Min Dice throws required is " + minDiceThrows(moves, N));
+    }
+}
